@@ -8,9 +8,17 @@ type CategoryFilter = 'All' | SkillItem['category'];
 const FILTERS: CategoryFilter[] = [
   'All',
   'Frontend & UI',
-  'Backend & Runtime',
+  'Backend & Database',
   'Design & Workflow',
+  'Tools & AI Workflow',
 ];
+
+const SHORT_CATEGORY_LABEL: Record<SkillItem['category'], string> = {
+  'Frontend & UI': 'Frontend',
+  'Backend & Database': 'Backend',
+  'Design & Workflow': 'Design',
+  'Tools & AI Workflow': 'Tools & AI',
+};
 
 export const SkillsMatrix: React.FC = () => {
   const [activeFilter, setActiveFilter] = useState<CategoryFilter>('All');
@@ -80,7 +88,7 @@ export const SkillsMatrix: React.FC = () => {
                   {skill.level}
                 </span>
                 <span className="text-[11px] font-mono text-zinc-500">
-                  {skill.category.split(' ')[0]}
+                  {SHORT_CATEGORY_LABEL[skill.category]}
                 </span>
               </div>
 

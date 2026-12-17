@@ -52,7 +52,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       {
         id: 'nav-skills',
         label: 'Jump to Skills & Stack',
-        hint: 'HTML, CSS, Tailwind, Node.js',
+        hint: 'Frontend, Backend & DB, Design, Tools & AI',
         icon: <Cpu className="w-4 h-4 text-[#c8ff2e]" />,
         run: () => jump('#skills'),
       },

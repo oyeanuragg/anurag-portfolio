@@ -28,7 +28,11 @@ export interface ServiceItem {
 
 export interface SkillItem {
   name: string;
-  category: 'Frontend & UI' | 'Backend & Runtime' | 'Design & Workflow';
+  category:
+    | 'Frontend & UI'
+    | 'Backend & Database'
+    | 'Design & Workflow'
+    | 'Tools & AI Workflow';
   level: string;
   note: string;
   featured?: boolean;
@@ -199,7 +203,7 @@ export const SKILLS: SkillItem[] = [
   },
   {
     name: 'Node.js',
-    category: 'Backend & Runtime',
+    category: 'Backend & Database',
     level: 'Core',
     note: 'Scalable backends, REST APIs, server workflows & tooling',
     featured: true,
@@ -218,9 +222,39 @@ export const SKILLS: SkillItem[] = [
   },
   {
     name: 'Express.js & APIs',
-    category: 'Backend & Runtime',
+    category: 'Backend & Database',
     level: 'Production',
     note: 'Routing, middleware, auth flows & third-party integrations',
+  },
+  {
+    name: 'MongoDB',
+    category: 'Backend & Database',
+    level: 'Database',
+    note: 'Flexible NoSQL document schemas, indexing & aggregation pipelines',
+  },
+  {
+    name: 'SQL',
+    category: 'Backend & Database',
+    level: 'Database',
+    note: 'Relational schema design, joins, queries & data integrity',
+  },
+  {
+    name: 'Supabase',
+    category: 'Backend & Database',
+    level: 'BaaS & Postgres',
+    note: 'Managed Postgres, row-level security, storage & realtime APIs',
+  },
+  {
+    name: 'Better Auth',
+    category: 'Backend & Database',
+    level: 'Authentication',
+    note: 'Type-safe sessions, OAuth providers & modern auth workflows',
+  },
+  {
+    name: 'Django',
+    category: 'Backend & Database',
+    level: 'Framework',
+    note: 'Batteries-included Python backends, ORM & admin dashboards',
   },
   {
     name: 'UI/UX Architecture',
@@ -235,9 +269,63 @@ export const SKILLS: SkillItem[] = [
     note: 'Mobile-first polish & purposeful micro-interactions',
   },
   {
-    name: 'Git & Vercel Deploy',
-    category: 'Backend & Runtime',
-    level: 'Workflow',
-    note: 'Version control, CI/CD previews & edge/cloud hosting',
+    name: 'Google Stitch',
+    category: 'Design & Workflow',
+    level: 'AI Design',
+    note: 'Rapid AI-assisted UI exploration, layouts & visual concepts',
+  },
+  {
+    name: 'Lovable',
+    category: 'Design & Workflow',
+    level: 'Prototyping',
+    note: 'Fast interactive product prototyping & full-stack ideation',
+  },
+  {
+    name: 'VS Code',
+    category: 'Tools & AI Workflow',
+    level: 'Editor',
+    note: 'Primary IDE with custom extensions, debugging & workspace setup',
+  },
+  {
+    name: 'Git',
+    category: 'Tools & AI Workflow',
+    level: 'Version Control',
+    note: 'Clean branching, rebasing & collaborative commit history',
+  },
+  {
+    name: 'GitHub',
+    category: 'Tools & AI Workflow',
+    level: 'Collaboration',
+    note: 'Repositories, pull requests, issue tracking & CI workflows',
+  },
+  {
+    name: 'Postman',
+    category: 'Tools & AI Workflow',
+    level: 'API Testing',
+    note: 'Endpoint collections, environment testing & API debugging',
+  },
+  {
+    name: 'Claude AI',
+    category: 'Tools & AI Workflow',
+    level: 'AI Workflow',
+    note: 'Architecture reasoning, code review & complex problem solving',
+  },
+  {
+    name: 'Antigravity',
+    category: 'Tools & AI Workflow',
+    level: 'AI Agent IDE',
+    note: 'Agentic full-stack building, browser verification & shipping',
+  },
+  {
+    name: 'Codex',
+    category: 'Tools & AI Workflow',
+    level: 'AI Coding',
+    note: 'Automated refactoring, code synthesis & terminal task execution',
+  },
+  {
+    name: 'Kimi',
+    category: 'Tools & AI Workflow',
+    level: 'AI Assistant',
+    note: 'Long-context research, technical synthesis & rapid ideation',
   },
 ];
