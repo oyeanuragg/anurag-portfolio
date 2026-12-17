@@ -53,7 +53,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   };
 
   return (
-    <section id="contact" className="py-20 sm:py-28 px-4 sm:px-6 relative border-t border-white/8">
+    <section id="contact" className="py-14 sm:py-24 lg:py-28 px-4 sm:px-6 relative border-t border-white/8">
       <div className="mx-auto max-w-6xl">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           {/* Left Side: Direct Channels & Headline */}
@@ -165,7 +165,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
           >
             <form
               onSubmit={handleSubmit}
-              className="rounded-3xl border border-white/12 bg-[#0d1017]/95 p-6 sm:p-8 shadow-[0_24px_60px_rgba(0,0,0,0.45)] space-y-5"
+              className="rounded-3xl border border-white/12 bg-[#0d1017]/95 p-5 sm:p-8 shadow-[0_24px_60px_rgba(0,0,0,0.45)] space-y-4 sm:space-y-5"
             >
               <div className="flex items-center justify-between pb-4 border-b border-white/10">
                 <div>

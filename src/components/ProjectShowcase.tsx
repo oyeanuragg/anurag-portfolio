@@ -17,11 +17,11 @@ const ProjectMiniUI: React.FC<{ project: ProjectItem }> = ({ project }) => {
   if (project.previewType === 'evhub') {
     return (
       <div className="relative h-52 w-full rounded-2xl bg-[#091214] border border-teal-400/20 p-4 overflow-hidden flex flex-col justify-between">
-        <div className="flex items-center justify-between text-[11px] font-mono">
-          <span className="px-2.5 py-1 rounded-full bg-teal-400/15 text-teal-300 border border-teal-400/25 flex items-center gap-1.5">
-            <MapPin className="w-3 h-3" /> Fast Chargers Near You
+        <div className="flex items-center justify-between gap-2 text-[10px] sm:text-[11px] font-mono">
+          <span className="px-2.5 py-1 rounded-full bg-teal-400/15 text-teal-300 border border-teal-400/25 flex items-center gap-1.5 whitespace-nowrap">
+            <MapPin className="w-3 h-3 shrink-0" /> Fast Chargers Near You
           </span>
-          <span className="text-zinc-400">evhu.me</span>
+          <span className="text-zinc-400 shrink-0">evhu.me</span>
         </div>
 
         {/* Stylized Route & Station Nodes */}
@@ -31,7 +31,7 @@ const ProjectMiniUI: React.FC<{ project: ProjectItem }> = ({ project }) => {
             <span className="text-[10px] font-mono text-zinc-300">Origin</span>
           </div>
           <div className="flex-1 mx-2 h-[2px] bg-gradient-to-r from-teal-400 via-[#c8ff2e] to-teal-300 relative">
-            <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded bg-[#0c1a1d] border border-teal-400/30 text-[9px] font-mono text-teal-300">
+            <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded bg-[#0c1a1d] border border-teal-400/30 text-[8.5px] sm:text-[9px] font-mono text-teal-300 whitespace-nowrap">
               120kW DC • Verified
             </span>
           </div>
@@ -121,10 +121,10 @@ export const ProjectShowcase: React.FC = () => {
   }, [selected]);
 
   return (
-    <section id="work" className="py-20 sm:py-28 px-4 sm:px-6 relative">
+    <section id="work" className="py-14 sm:py-24 lg:py-28 px-4 sm:px-6 relative">
       <div className="mx-auto max-w-6xl">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-8 sm:mb-12">
           <div>
             <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[#c8ff2e]">
               <Layers className="w-3.5 h-3.5" /> Selected Work

@@ -5,10 +5,10 @@ import { SERVICES, PROCESS_STEPS } from '../data/portfolioData';
 
 export const ServicesAndProcess: React.FC = () => {
   return (
-    <section id="services" className="py-20 sm:py-28 px-4 sm:px-6 relative border-t border-white/8">
+    <section id="services" className="py-14 sm:py-24 lg:py-28 px-4 sm:px-6 relative border-t border-white/8">
       <div className="mx-auto max-w-6xl">
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-10 sm:mb-14">
           <div>
             <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[#c8ff2e]">
               <Compass className="w-3.5 h-3.5" /> Services

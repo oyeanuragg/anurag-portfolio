@@ -57,7 +57,7 @@ export function App() {
   return (
     <div
       onMouseMove={(e) => setMousePos({ x: e.clientX, y: e.clientY })}
-      className="min-h-screen bg-[#07080a] text-[#f4f4f0] relative bg-architectural-grid"
+      className="min-h-screen bg-[#07080a] text-[#f4f4f0] relative bg-architectural-grid overflow-x-hidden"
     >
       {/* Interactive Cursor Spotlight */}
       <div
@@ -131,7 +131,7 @@ export function App() {
             exit={{ opacity: 0, y: 12 }}
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-2xl bg-[#131722] border border-white/15 hover:border-[#c8ff2e] text-white hover:text-[#c8ff2e] flex items-center justify-center shadow-lg transition-colors cursor-pointer"
+            className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-[#131722] border border-white/15 hover:border-[#c8ff2e] text-white hover:text-[#c8ff2e] flex items-center justify-center shadow-lg transition-colors cursor-pointer"
             aria-label="Scroll to top"
           >
             <ArrowUp className="w-4 h-4" />

@@ -42,16 +42,17 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette }) => {
             <span className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-[#c8ff2e] text-[#07080a] font-display font-extrabold text-sm tracking-tight transition-transform duration-300 group-hover:rotate-[-6deg] group-hover:scale-105">
               {PROFILE.monogram}
             </span>
-            <div className="hidden sm:flex flex-col leading-none">
-              <span className="font-display font-bold text-sm tracking-tight text-white">
+            <div className="flex flex-col leading-none">
+              <span className="font-display font-bold text-xs sm:text-sm tracking-tight text-white">
                 Anurag Yadav
               </span>
-              <span className="mt-1 flex items-center gap-1.5 text-[11px] font-mono text-zinc-400">
+              <span className="mt-0.5 sm:mt-1 flex items-center gap-1.5 text-[10px] sm:text-[11px] font-mono text-zinc-400">
                 <span className="relative flex h-1.5 w-1.5">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#c8ff2e] opacity-75" />
                   <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#c8ff2e]" />
                 </span>
-                Open for projects
+                <span className="hidden xs:inline sm:inline">Open for projects</span>
+                <span className="xs:hidden sm:hidden">Available</span>
               </span>
             </div>
           </a>
@@ -86,10 +87,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette }) => {
 
             <a
               href="#contact"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#c8ff2e] text-[#07080a] text-xs sm:text-sm font-semibold hover:bg-[#d7ff62] transition-all shadow-[0_0_24px_rgba(200,255,46,0.25)]"
+              className="inline-flex items-center gap-1 sm:gap-1.5 px-3 sm:px-4 py-2 rounded-xl bg-[#c8ff2e] text-[#07080a] text-xs sm:text-sm font-semibold hover:bg-[#d7ff62] transition-all shadow-[0_0_24px_rgba(200,255,46,0.25)] whitespace-nowrap"
             >
               <span>Let&apos;s Talk</span>
-              <ArrowUpRight className="w-4 h-4" />
+              <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </a>
 
             <button

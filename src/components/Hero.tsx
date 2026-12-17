@@ -22,6 +22,9 @@ export const Hero: React.FC<HeroProps> = ({ onCopyEmail, emailCopied }) => {
   const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0 });
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (typeof window !== 'undefined' && !window.matchMedia('(hover: hover)').matches) {
+      return;
+    }
     const el = cardRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
@@ -38,7 +41,7 @@ export const Hero: React.FC<HeroProps> = ({ onCopyEmail, emailCopied }) => {
   return (
     <section
       id="top"
-      className="relative pt-32 pb-16 sm:pt-38 sm:pb-24 px-4 sm:px-6 overflow-hidden"
+      className="relative pt-24 pb-14 sm:pt-36 sm:pb-24 px-4 sm:px-6 overflow-hidden"
     >
       {/* Ambient Radial Accents */}
       <div
@@ -68,7 +71,7 @@ export const Hero: React.FC<HeroProps> = ({ onCopyEmail, emailCopied }) => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.08 }}
-              className="font-display font-extrabold tracking-[-0.04em] leading-[0.95] text-5xl sm:text-6xl xl:text-[4.6rem] text-white"
+              className="font-display font-extrabold tracking-[-0.04em] leading-[0.95] text-[2.75rem] sm:text-6xl xl:text-[4.6rem] text-white"
             >
               ANURAG
               <br />
@@ -100,11 +103,11 @@ export const Hero: React.FC<HeroProps> = ({ onCopyEmail, emailCopied }) => {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.28 }}
-              className="mt-8 flex flex-wrap items-center gap-3.5"
+              className="mt-7 sm:mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-3.5"
             >
               <a
                 href="#work"
-                className="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-[#c8ff2e] text-[#07080a] font-semibold text-sm sm:text-base hover:bg-[#d7ff62] transition-all shadow-[0_0_32px_rgba(200,255,46,0.28)]"
+                className="group inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-[#c8ff2e] text-[#07080a] font-semibold text-sm sm:text-base hover:bg-[#d7ff62] transition-all shadow-[0_0_32px_rgba(200,255,46,0.28)]"
               >
                 <span>Explore Live Work</span>
                 <ArrowDownRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
@@ -113,17 +116,17 @@ export const Hero: React.FC<HeroProps> = ({ onCopyEmail, emailCopied }) => {
               <button
                 type="button"
                 onClick={onCopyEmail}
-                className="inline-flex items-center gap-2.5 px-5 py-3.5 rounded-2xl border border-white/14 bg-white/5 hover:bg-white/10 hover:border-white/25 text-sm font-mono text-zinc-200 transition-all cursor-pointer"
+                className="inline-flex items-center justify-center gap-2.5 px-4 sm:px-5 py-3.5 rounded-2xl border border-white/14 bg-white/5 hover:bg-white/10 hover:border-white/25 text-xs sm:text-sm font-mono text-zinc-200 transition-all cursor-pointer min-w-0"
               >
                 {emailCopied ? (
                   <>
-                    <Check className="w-4 h-4 text-[#c8ff2e]" />
-                    <span className="text-[#c8ff2e]">Copied {PROFILE.email}</span>
+                    <Check className="w-4 h-4 text-[#c8ff2e] shrink-0" />
+                    <span className="text-[#c8ff2e] truncate">Copied {PROFILE.email}</span>
                   </>
                 ) : (
                   <>
-                    <Copy className="w-4 h-4 text-zinc-400" />
-                    <span>{PROFILE.email}</span>
+                    <Copy className="w-4 h-4 text-zinc-400 shrink-0" />
+                    <span className="truncate">{PROFILE.email}</span>
                   </>
                 )}
               </button>
@@ -134,19 +137,19 @@ export const Hero: React.FC<HeroProps> = ({ onCopyEmail, emailCopied }) => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.38 }}
-              className="mt-10 pt-7 border-t border-white/10 grid grid-cols-3 gap-4 max-w-lg"
+              className="mt-8 sm:mt-10 pt-6 sm:pt-7 border-t border-white/10 grid grid-cols-3 gap-2.5 sm:gap-4 max-w-lg"
             >
               <div>
-                <div className="font-display text-2xl font-bold text-white">03</div>
-                <div className="text-xs text-zinc-400 mt-0.5">Live Shipped Apps</div>
+                <div className="font-display text-xl sm:text-2xl font-bold text-white">03</div>
+                <div className="text-[11px] sm:text-xs text-zinc-400 mt-0.5">Live Shipped Apps</div>
               </div>
               <div>
-                <div className="font-display text-2xl font-bold text-[#c8ff2e]">UI + Dev</div>
-                <div className="text-xs text-zinc-400 mt-0.5">Dual-Discipline</div>
+                <div className="font-display text-xl sm:text-2xl font-bold text-[#c8ff2e] whitespace-nowrap">UI + Dev</div>
+                <div className="text-[11px] sm:text-xs text-zinc-400 mt-0.5">Dual-Discipline</div>
               </div>
               <div>
-                <div className="font-display text-2xl font-bold text-white">100%</div>
-                <div className="text-xs text-zinc-400 mt-0.5">Custom Crafted</div>
+                <div className="font-display text-xl sm:text-2xl font-bold text-white">100%</div>
+                <div className="text-[11px] sm:text-xs text-zinc-400 mt-0.5">Custom Crafted</div>
               </div>
             </motion.div>
           </div>
@@ -218,18 +221,18 @@ export const Hero: React.FC<HeroProps> = ({ onCopyEmail, emailCopied }) => {
                     </div>
 
                     {/* Visual Token Chips */}
-                    <div className="grid grid-cols-3 gap-2.5">
-                      <div className="rounded-xl bg-[#c8ff2e] p-3 text-[#07080a]">
-                        <div className="text-[10px] font-mono uppercase opacity-75">Accent</div>
-                        <div className="font-display font-bold text-sm mt-1">#C8FF2E</div>
+                    <div className="grid grid-cols-3 gap-2 sm:gap-2.5">
+                      <div className="rounded-xl bg-[#c8ff2e] p-2.5 sm:p-3 text-[#07080a]">
+                        <div className="text-[9px] sm:text-[10px] font-mono uppercase opacity-75">Accent</div>
+                        <div className="font-display font-bold text-xs sm:text-sm mt-1">#C8FF2E</div>
                       </div>
-                      <div className="rounded-xl bg-[#181c26] border border-white/10 p-3">
-                        <div className="text-[10px] font-mono text-zinc-400 uppercase">Type</div>
-                        <div className="font-display font-bold text-sm text-white mt-1">Syne</div>
+                      <div className="rounded-xl bg-[#181c26] border border-white/10 p-2.5 sm:p-3">
+                        <div className="text-[9px] sm:text-[10px] font-mono text-zinc-400 uppercase">Type</div>
+                        <div className="font-display font-bold text-xs sm:text-sm text-white mt-1">Syne</div>
                       </div>
-                      <div className="rounded-xl bg-[#181c26] border border-white/10 p-3">
-                        <div className="text-[10px] font-mono text-zinc-400 uppercase">Grid</div>
-                        <div className="font-display font-bold text-sm text-sky-300 mt-1">Fluid</div>
+                      <div className="rounded-xl bg-[#181c26] border border-white/10 p-2.5 sm:p-3">
+                        <div className="text-[9px] sm:text-[10px] font-mono text-zinc-400 uppercase">Grid</div>
+                        <div className="font-display font-bold text-xs sm:text-sm text-sky-300 mt-1">Fluid</div>
                       </div>
                     </div>
 
@@ -256,7 +259,7 @@ export const Hero: React.FC<HeroProps> = ({ onCopyEmail, emailCopied }) => {
                 </div>
               ) : (
                 <div className="mt-5 space-y-4">
-                  <div className="rounded-2xl bg-[#07090d] border border-sky-400/20 p-4 font-mono text-xs leading-relaxed text-zinc-300 overflow-hidden">
+                  <div className="rounded-2xl bg-[#07090d] border border-sky-400/20 p-3.5 sm:p-4 font-mono text-[11px] sm:text-xs leading-relaxed text-zinc-300 overflow-x-auto">
                     <div className="text-zinc-500 mb-2">// developer.profile.ts</div>
                     <div>
                       <span className="text-sky-400">const</span>{' '}
